@@ -8,6 +8,16 @@ import type { CubieFaceColor } from "./cubie";
  */
 type RubiksCubeFace = CubieFaceColor[][];
 
+/*
+ * Represents a single row or column of a Rubik's Cube face.
+ */
+type RubiksCubeFaceStrip = {
+    face: RubiksCubeFace;
+    type: "row" | "column";
+    index: number;
+    reversed: boolean;
+};
+
 /**
  * Stores the six faces of the Rubik's Cube.
  *
@@ -56,12 +66,13 @@ type RubiksCubeRotationDirection = -1 | 1;
  */
 type RubiksCubeRotation = {
     axis: RubiksCubeRotationAxis;
-    layer: number;
+    index: number;
     direction: RubiksCubeRotationDirection;
 };
 
 export type {
     RubiksCubeFace,
+    RubiksCubeFaceStrip,
     RubiksCubeFaces,
 
     RubiksCubeRotationAxis,

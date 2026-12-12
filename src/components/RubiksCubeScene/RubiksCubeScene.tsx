@@ -1,6 +1,6 @@
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { RubiksCube } from "../RubiksCube/RubiksCube";
+import { RubiksCubeRender } from "../RubiksCubeRender/RubiksCubeRender";
 import type { RubiksCubeRenderConfig } from "../../types/rubiksCubeRender";
 
 function RubiksCubeScene() {
@@ -14,9 +14,7 @@ function RubiksCubeScene() {
         <Canvas camera={{ position: [6, 5, 6], fov: 45 }}>
             <ambientLight intensity={1.5} />
             <directionalLight position={[5, 10, 5]} intensity={2} />
-
-            <RubiksCube config={config} />
-
+            <RubiksCubeRender config={config} />
             <OrbitControls enablePan={false} />
         </Canvas>
     );

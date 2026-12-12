@@ -1,6 +1,10 @@
 import type { CubieData, CubieFaceColor } from "../types/cubie";
 
-function generateCube(size: number): CubieData[] {
+/*
+    Generates the cubie data for a Rubik's Cube of a given size.
+    - Outputs an array of CubieData objects, each representing a cubie in the cube.
+ */
+function generateCubieData(size: number): CubieData[] {
     const cubies: CubieData[] = [];
     const defaultCubieColor: CubieFaceColor = "#151515";
     const sizeLimit: number = size - 1;
@@ -11,20 +15,14 @@ function generateCube(size: number): CubieData[] {
                 cubies.push({
                     id: `${x}-${y}-${z}`,
                     position: { x: x, y: y, z: z},
-                    colors: [
-                        // right color
-                        x === sizeLimit ? "red" : defaultCubieColor,
-                        // left color
-                        x === 0 ? "orange" : defaultCubieColor,
-                        // top color
-                        y === sizeLimit ? "white" : defaultCubieColor,
-                        // bottom color
-                        y === 0 ? "yellow" : defaultCubieColor,
-                        // front color
-                        z === sizeLimit ? "green" : defaultCubieColor,
-                        // back color
-                        z === 0 ? "blue" : defaultCubieColor,
-                    ],
+                    colors: {
+                        right: x === sizeLimit ? "red" : defaultCubieColor,
+                        left: x === 0 ? "orange" : defaultCubieColor,
+                        top: y === sizeLimit ? "white" : defaultCubieColor,
+                        bottom: y === 0 ? "yellow" : defaultCubieColor,
+                        front: z === sizeLimit ? "green" : defaultCubieColor,
+                        back: z === 0 ? "blue" : defaultCubieColor
+                    }
                 });
             }
         }
@@ -33,4 +31,4 @@ function generateCube(size: number): CubieData[] {
     return cubies;
 }
 
-export { generateCube };
+export { generateCubieData };

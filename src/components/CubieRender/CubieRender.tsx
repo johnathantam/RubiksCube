@@ -1,19 +1,19 @@
 import type { CubiePosition, CubieColors } from "../../types/cubie";
 
-interface CubieProps {
+interface CubieRenderProps {
     position: CubiePosition;
     colors: CubieColors;
     size: number;
 }
 
-function Cubie({ position, colors, size, }: CubieProps) {
+function CubieRender({ position, colors, size, }: CubieRenderProps) {
     return (
         <mesh position={[position.x, position.y, position.z]}>
             // create a box of equal dimensions of size
             <boxGeometry args={[size, size, size]} />
 
             // loop through the colors for each face of the cubie and create a material for each face
-            {colors.map((color, index) => (
+            {Object.values(colors).map((color, index) => (
                 <meshStandardMaterial
                     key={index}
                     attach={`material-${index}`}
@@ -24,4 +24,4 @@ function Cubie({ position, colors, size, }: CubieProps) {
     );
 }
 
-export { Cubie };
+export { CubieRender };

@@ -21,14 +21,14 @@ type CubieFaceColor =
  * These colors are relative to the cubie's original orientation
  * and remain unchanged when the cubie moves or rotates.
  */
-type CubieColors = [
+type CubieColors = {
     right: CubieFaceColor,  // +X
     left: CubieFaceColor,   // -X
     top: CubieFaceColor,    // +Y
     bottom: CubieFaceColor, // -Y
     front: CubieFaceColor,  // +Z
     back: CubieFaceColor    // -Z
-];
+};
 
 /**
  * Represents a cubie's current logical position in the cube grid.

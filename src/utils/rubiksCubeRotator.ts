@@ -1,35 +1,64 @@
-import { cubeMapNode } from "three/src/nodes/utils/CubeMapNode.js";
-import type { CubiePosition } from "../types/cubie";
-import type { RubiksCubeRotationAxis, RubiksCubeRotationDirection, RubiksCubeRotation } from "../types/rubiksCube";
+import type { CubieColors, CubiePosition } from "../types/cubie";
+import type { RubiksCubeRotationAxis, RubiksCubeRotationDirection } from "../types/rubiksCube";
 
-function rotateCubiePosition(cubiePosition: CubiePosition, rubiksCubeRotation: RubiksCubeRotation): CubiePosition {
-    let rotatedXPosition = cubiePosition.x;
-    let rotatedYPosition = cubiePosition.y;
-    let rotatedZPosition = cubiePosition.z;
+function rotateCubiePosition(cubiePosition: CubiePosition, rubiksCubeRotationAxis: RubiksCubeRotationAxis, rubiksCubeRotationDirection: RubiksCubeRotationDirection, rubiksCubeSize: number): CubiePosition {
+    const { x, y, z } = cubiePosition;
 
-    // rotate on the x-axis
-    if (rubiksCubeRotation.axis === "x") {
-        // keep x the same and rotate based on the y and z coordinates
-        rotatedYPosition = rubiksCubeRotation.direction * (cubiePosition.z - 1) + 1;
-        rotatedZPosition = rubiksCubeRotation.direction * (cubiePosition.y - 1) + 1;
-    }
-
-    if (rubiksCubeRotation.axis === "y") {
-        // keep y the same and rotate based on the x and z coordinates
-        rotatedXPosition = rubiksCubeRotation.direction * (cubiePosition.z - 1) + 1;
-        rotatedZPosition = rubiksCubeRotation.direction * (cubiePosition.x - 1) + 1;
-    }
-
-    if (rubiksCubeRotation.axis === "z") {
-        // keep z the same and rotate based on the x and y coordinates
-        rotatedXPosition = rubiksCubeRotation.direction * (cubiePosition.y - 1) + 1;
-        rotatedYPosition = rubiksCubeRotation.direction * (cubiePosition.x - 1) + 1;
-    }
-
-    return {
-        x: rotatedXPosition,
-        y: rotatedYPosition,
-        z: rotatedZPosition
+    if (rubiksCubeRotationAxis == "x") {
+        return {
+            x: x,
+            y: (rubiksCubeRotationDirection == 1) ? z : rubiksCubeSize - 1 - z,
+            z: (rubiksCubeRotationDirection == 1) ? rubiksCubeSize - 1 - y : y
+        }
+    } else if (rubiksCubeRotationAxis == "y") {
+        return {
+            x: (rubiksCubeRotationDirection == 1) ? rubiksCubeSize - 1 - z : z,
+            y: y,
+            z: (rubiksCubeRotationDirection == 1) ? x : rubiksCubeSize - 1 - x
+        }
+    } else {
+        return {
+            x: (rubiksCubeRotationDirection == 1) ? y : rubiksCubeSize - 1 - y,
+            y: (rubiksCubeRotationDirection == 1) ? rubiksCubeSize - 1 - x : x,
+            z: z
+        }
     }
 }
 
+function rotateCubieColors(cubieColors: CubieColors, rubiksCubeRotationAxis: RubiksCubeRotationAxis, rubiksCubeRotationDirection: RubiksCubeRotationDirection): CubieColors {
+    const { top, front, bottom, back, left, right } = cubieColors;
+
+    if (rubiksCubeRotationAxis == "x") {
+        return {
+            left: left,
+            right: right,
+            top: (rubiksCubeRotationDirection == 1) ? front : back,
+            back: (rubiksCubeRotationDirection == 1) ? top : bottom,
+            bottom: (rubiksCubeRotationDirection == 1) ? back : front,
+            front: (rubiksCubeRotationDirection == 1) ? bottom : top,
+        }
+    } else if (rubiksCubeRotationAxis == "y") {
+        return {
+            top: top,
+            bottom: bottom,
+            back: (rubiksCubeRotationDirection == 1) ? left : right,
+            front: (rubiksCubeRotationDirection == 1) ? right : left,
+            left: (rubiksCubeRotationDirection == 1) ? front : back,
+            right: (rubiksCubeRotationDirection == 1) ? back : front,
+        }
+    } else {
+        return {
+            back: back,
+            front: front,
+            top: (rubiksCubeRotationDirection == 1) ? left : right,
+            bottom: (rubiksCubeRotationDirection == 1) ? right : left,
+            left: (rubiksCubeRotationDirection == 1) ? bottom : top,
+            right: (rubiksCubeRotationDirection == 1) ? top : bottom,
+        }
+    }
+}
+
+export { 
+    rotateCubiePosition,
+    rotateCubieColors
+};
